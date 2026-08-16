@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drink Vault</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #64748b;
+    }
+
+    /* Flexbox Container */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Flexbox Items (Cards) */
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      
+      /* Flexbox Responsiveness */
+      flex: 1 1 260px;
+      max-width: 320px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Bottle Image Styles */
+    .product-image-container {
+      width: 100%;
+      height: 240px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image-container img {
+      transform: scale(1.05);
+    }
+
+    /* Card Details Layout */
+    .product-details {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .category-orange { color: #ea580c; }
+    .category-monster { color: #16a34a; }
+    .category-prime { color: #7c3aed; }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-size {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 1rem;
+    }
+
+    /* Bottom Row: Price and Add to Cart */
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .add-to-cart-btn {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #2563eb;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 480px) {
+      .product-card {
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Drink Vault</h1>
+    <p>Grab your favorite juice, energy, and sports drinks.</p>
+  </header>
+
+  <main class="product-grid">
+    <!-- Fresh Orange Drink -->
+    <article class="product-card">
+      <div class="product-image-container">
+        <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80" alt="Fresh Orange Drink Bottle" />
+      </div>
+      <div class="product-details">
+        <span class="product-category category-orange">Juice</span>
+        <h2 class="product-title">Fresh Orange Drink</h2>
+        <p class="product-size">Volume: 500 ml</p>
+        <div class="product-footer">
+          <span class="product-price">$2.49</span>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Monster Energy Can -->
+    <article class="product-card">
+      <div class="product-image-container">
+        <img src="https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80" alt="Monster Energy Drink" />
+      </div>
+      <div class="product-details">
+        <span class="product-category category-monster">Energy</span>
+        <h2 class="product-title">Monster Energy Drink</h2>
+        <p class="product-size">Volume: 500 ml</p>
+        <div class="product-footer">
+          <span class="product-price">$3.29</span>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRIME Hydration Bottle -->
+    <article class="product-card">
+      <div class="product-image-container">
+        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80" alt="PRIME Hydration Bottle" />
+      </div>
+      <div class="product-details">
+        <span class="product-category category-prime">Hydration</span>
+        <h2 class="product-title">PRIME Hydration</h2>
+        <p class="product-size">Volume: 500 ml</p>
+        <div class="product-footer">
+          <span class="product-price">$3.99</span>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>
